@@ -329,16 +329,16 @@
 
 
   /* ---------- main nav (pill, same language as the floating search bar) ---------- */
-  .main-nav{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;max-width:660px;margin:0 auto;background:rgba(255,255,255,.55);backdrop-filter:blur(15px) saturate(160%) brightness(1.06);-webkit-backdrop-filter:blur(15px) saturate(160%) brightness(1.06);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:4px;box-shadow:1px 1px 1px 0 rgba(255,255,255,.6) inset,-1px -1px 1px 0 rgba(255,255,255,.6) inset,0 10px 26px -12px rgba(0,0,0,.22),0 2px 8px rgba(0,0,0,.06)}
+  .main-nav{flex:1;display:flex;align-items:center;justify-content:center;gap:2px;max-width:660px;margin:0 auto;background:transparent;border:0;padding:0;box-shadow:none}
   .nav-link{display:inline-flex;align-items:center;gap:8px;background:transparent;border:0;border-radius:999px;padding:6px 13px 6px 6px;font-weight:600;font-size:.9rem;color:var(--ink);text-decoration:none;white-space:nowrap;transition:background .15s}
   .nav-link:hover{background:var(--brand-100)}
-  .nav-link.active{background:var(--brand);color:var(--brand-ink)}
-  .nav-link.active .nav-ic{background:rgba(0,0,0,.08);color:var(--brand-ink)}
+  .nav-link.active{background:var(--accent-soft);color:var(--brand-dark)}
+  .nav-link.active .nav-ic{background:rgba(71,130,47,.14);color:var(--brand-dark)}
   .nav-ic{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--accent-soft);color:var(--accent);flex-shrink:0}
   .nav-dd{position:relative;display:inline-flex}
-  .nav-dd .dd-menu{left:50%;transform:translateX(-50%);min-width:230px}
+  .nav-dd .dd-menu{left:0;transform:none;min-width:240px;top:calc(100% + 10px);background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 44px -12px rgba(0,0,0,.28),0 2px 8px rgba(0,0,0,.06);padding:6px;backdrop-filter:none;-webkit-backdrop-filter:none;animation:sg-in .18s ease}
   .nav-dd.open .dd-menu{display:block}
-  .nav-dd .dd-menu button{display:flex;width:100%;gap:10px;align-items:center;background:none;border:0;border-radius:12px;padding:11px 12px;font-size:.92rem;font-weight:600;color:var(--ink);text-align:left}
+  .nav-dd .dd-menu button{display:flex;width:100%;gap:10px;align-items:center;background:none;border:0;border-radius:11px;padding:11px 12px;font-size:.92rem;font-weight:600;color:var(--ink);text-align:left;white-space:nowrap}
   .nav-dd .dd-menu button:hover{background:var(--brand-100)}
   .nav-dd .dd-menu button svg{color:var(--accent);flex-shrink:0}
   .icon-btn.signed-in{color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
@@ -373,7 +373,7 @@
   .auth-tab{flex:1;border:0;background:transparent;border-radius:999px;padding:9px;font-weight:700;font-size:.9rem;color:var(--ink-2)}
   .auth-tab.active{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
   /* ---------- footer: standard ecommerce ---------- */
-  .foot-grid{grid-template-columns:1.5fr .8fr .95fr 1.25fr}
+  .foot-grid{grid-template-columns:1.5fr .75fr .85fr .9fr 1.2fr}
   .social-row{display:flex;gap:9px;margin-top:18px}
   .social-row a{width:38px;height:38px;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center;color:var(--ink-2);text-decoration:none;transition:background .15s,color .15s}
   .social-row a:hover{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -1103,6 +1103,7 @@
         <li><a href="#" onclick="showPage('events');return false">Events</a></li>
         <li><a href="#" onclick="showPage('contact');return false">Contact Us</a></li>
       </ul></div>
+      <div><h4>Categories</h4><ul id="footCats"></ul></div>
       <div><h4>Customer Service</h4><ul>
         <li><a href="#" onclick="return false">Delivery information</a></li>
         <li><a href="#" onclick="return false">Returns &amp; exchanges</a></li>
@@ -1394,7 +1395,6 @@ function cardHTML(b, idx){
     + '<button class="btn-add" '+(b.stock===0?"disabled":"")+' onclick="addToBag(\''+b.id+'\',1)">'
     + '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>'
     + (b.stock===0 ? "Unavailable" : (inBag ? "In bag · Add more" : "Add to Bag")) + '</button>'
-    + '<button class="btn-order" '+(b.stock===0?"disabled":"")+' onclick="event.stopPropagation();orderNowCard(\''+b.id+'\')">'+(b.stock===0 ? "Unavailable" : "Order Now")+'</button>'
     + '<button class="btn-view" onclick="openBook(\''+b.id+'\')">Details</button>'
     + '</div></div></article>';
 }
@@ -2023,11 +2023,6 @@ function orderNow(){
   if(!currentBook) return;
   if(currentBook.stock===0){ toast("Sorry — this book is out of stock right now"); return; }
   addToBag(currentBook.id, detailQty);
-  toggleBag(true);
-}
-function orderNowCard(id){
-  var b = byId(id); if(!b || b.stock===0) return;
-  addToBag(id, 1);
   toggleBag(true);
 }
 function hidePageViews(){
